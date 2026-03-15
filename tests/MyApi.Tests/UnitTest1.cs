@@ -1,13 +1,12 @@
 using Xunit;
 
+namespace MyApi.Tests;
 
-
-
-
-
-
-
-
-
-}    }        Assert.True(true);    {    public void SampleTest()    [Fact]{
-npublic class UnitTest1nnamespace MyApi.Tests;
+public class UnitTest1
+{
+    [Fact]
+    public void SampleTest()
+    {
+        Assert.True(true);
+    }
+}

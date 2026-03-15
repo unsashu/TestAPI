@@ -1,27 +1,28 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using MyApi.Models;
 
 namespace MyApi.Controllers;
 
+[ApiController]
+[Route("api/[controller]")]
+[AllowAnonymous]
+public class WeatherForecastController : ControllerBase
+{
+    private static readonly string[] Summaries = new[]
+    {
+        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
+    };
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-}    }        .ToArray();        })            Summary = Summaries[Random.Shared.Next(Summaries.Length)]            TemperatureC = Random.Shared.Next(-20, 55),            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),        {        return Enumerable.Range(1, 5).Select(index => new WeatherForecast    {    public IEnumerable<WeatherForecast> Get()    [HttpGet]    };        "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"    {    private static readonly string[] Summaries = new[]{public class WeatherForecastController : ControllerBase[Route("api/[controller]")][ApiController]n
+    [HttpGet]
+    public IEnumerable<WeatherForecast> Get()
+    {
+        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        {
+            Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
+            TemperatureC = Random.Shared.Next(-20, 55),
+            Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+        })
+        .ToArray();
+    }
+}
